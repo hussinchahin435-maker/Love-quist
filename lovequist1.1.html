@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#050815">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>حكاية عشقنا الأبدي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff1744;
+            --secondary: #f50057;
+            --accent: #ff4081;
+            --bg-darker: #050815;
+            --text-light: #ffffff;
+            --card-glass: rgba(255, 255, 255, 0.08);
+            --card-locked: rgba(0, 0, 0, 0.3);
+            --success: #00e676;
+            --safe-area-top: env(safe-area-inset-top, 0px);
+            --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            user-select: none;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            background: var(--bg-darker);
+            color: var(--text-light);
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+            padding-top: var(--safe-area-top);
+            padding-bottom: var(--safe-area-bottom);
+        }
+
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1433 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-logo {
+            font-size: 80px;
+            animation: pulse 1.5s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        .splash-title {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 23, 68, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .splash-subtitle {
+            color: #b4b4c8;
+            font-size: 1rem;
+        }
+
+        .splash-progress {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+
+        .splash-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+            animation: loading 2s ease-in-out forwards;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1433 100%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 15px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-bottom: calc(50px + var(--safe-area-bottom));
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-size: 50px;
+            margin-bottom: 8px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 23, 68, 0.8);
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: #b4b4c8;
+            font-size: 0.9rem;
+            margin-top: 6px;
+            font-weight: 300;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            height: 8px;
+            margin: 15px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #b4b4c8;
+            margin-top: 5px;
+        }
+
+        /* Level Cards */
+        .level-card {
+            background: var(--card-glass);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0.4;
+            transform: scale(0.92);
+            filter: blur(3px);
+            pointer-events: none;
+        }
+
+        .level-card.active {
+            opacity: 1;
+            transform: scale(1);
+            filter: blur(0);
+            pointer-events: all;
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(255, 23, 68, 0.2);
+        }
+
+        .level-card.completed {
+            border-color: var(--success);
+            background: rgba(0, 230, 118, 0.05);
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 5px 18px;
+            border-radius: 18px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255, 23, 68, 0.4);
+        }
+
+        .level-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            line-height: 1.5;
+            color: #fff;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s;
+            -webkit-appearance: none;
+        }
+
+        .quiz-input:focus {
+            border-color: var(--accent);
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 15px rgba(255, 64, 129, 0.3);
+        }
+
+        .quiz-input:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            border-color: var(--success);
+            background: rgba(0, 230, 118, 0.1);
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 23, 68, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-appearance: none;
+        }
+
+        .action-btn:active {
+            transform: scale(0.96);
+            opacity: 0.9;
+        }
+
+        .action-btn.hidden {
+            display: none;
+        }
+
+        .success-msg {
+            display: none;
+            background: rgba(0, 230, 118, 0.15);
+            border: 1px solid var(--success);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 12px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: var(--success);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        /* Final Gift Section */
+        .final-gift {
+            display: none;
+            margin-top: 25px;
+            text-align: center;
+            animation: fadeInUp 1s ease forwards;
+            padding: 20px;
+            background: var(--card-glass);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 64, 129, 0.3);
+        }
+
+        .final-gift img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            border: 3px solid rgba(255,255,255,0.2);
+            margin-bottom: 15px;
+        }
+
+        .final-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--accent);
+            text-shadow: 0 0 20px var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .final-message {
+            color: #fff;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Reset Button */
+        .reset-btn {
+            background: transparent;
+            border: 2px solid var(--accent);
+            margin-top: 15px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sakura {
+            position: absolute;
+            top: -10%;
+            color: pink;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Shake Animation */
+        .shake { animation: shake 0.5s; }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: calc(80px + var(--safe-area-bottom));
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            z-index: 10000;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            color: #666;
+            font-size: 0.75rem;
+            padding: 30px 20px 20px;
+            margin-top: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 360px) {
+            h1 { font-size: 1.7rem; }
+            .level-question { font-size: 1.1rem; }
+            .logo { font-size: 45px; }
+        }
+
+        @media (min-width: 481px) {
+            .container { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div class="splash-screen" id="splashScreen">
+    <div class="splash-logo">💕</div>
+    <div class="splash-title">حكاية عشقنا</div>
+    <div class="splash-subtitle">رحلة ساحرة عبر ألغاز القلب</div>
+    <div class="splash-progress">
+        <div class="splash-progress-bar"></div>
+    </div>
+</div>
+
+<div class="bg-animated" id="sakuraContainer"></div>
+
+<div class="container">
+    <div class="header">
+        <span class="logo">💕</span>
+        <h1>حكاية عشقنا</h1>
+        <p class="subtitle">أكملي المراحل لتكتشفي مفاجأتي</p>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">المرحلة 1 من 5</div>
+    </div>
+
+    <!-- Level 1 -->
+    <div class="level-card active" id="card1">
+        <div class="level-badge">المرحلة 1</div>
+        <div class="level-question">شيء ينبض لكِ وحدكِ في كل لحظة... ولا أستطيع العيش بدونه أبداً 💓</div>
+        <input type="text" class="quiz-input" id="input1" placeholder="اكتبي إجابتك هنا..." autocomplete="off" autocorrect="off" autocapitalize="none">
+        <button class="action-btn" onclick="checkAnswer(1, ['قلبي', 'القلب', 'فؤادي', 'روحي'])">تحقق من الإجابة</button>
+        <div class="success-msg" id="msg1">
+            <p>✨ إجابة رائعة! أنتِ نبض هذا القلب للأبد.</p>
+        </div>
+    </div>
+
+    <!-- Level 2 -->
+    <div class="level-card" id="card2">
+        <div class="level-badge">المرحلة 2</div>
+        <div class="level-question">كلمة سحرية واحدة تجعل حياتي أجمل وتجمعنا معاً للأبد... ما هي؟ 🌹</div>
+        <input type="text" class="quiz-input" id="input2" placeholder="الكلمة السحرية..." autocomplete="off" autocorrect="off" autocapitalize="none">
+        <button class="action-btn" onclick="checkAnswer(2, ['أحبك', 'بحبك', 'اعشقك', 'love you'])">تحقق من الإجابة</button>
+        <div class="success-msg" id="msg2">
+            <p>✨ صحيح تماماً! وأنا أعشقك بجنون.</p>
+        </div>
+    </div>
+
+    <!-- Level 3 -->
+    <div class="level-card" id="card3">
+        <div class="level-badge">المرحلة 3</div>
+        <div class="level-question">ما هو أجمل شيء تراه عيناي كل يوم؟ 😍</div>
+        <input type="text" class="quiz-input" id="input3" placeholder="فكري قليلاً..." autocomplete="off" autocorrect="off" autocapitalize="none">
+        <button class="action-btn" onclick="checkAnswer(3, ['أنت', 'انت', 'وجهك', 'عينيك', 'جمالك'])">تحقق من الإجابة</button>
+        <div class="success-msg" id="msg3">
+            <p>✨ بالضبط! أنتِ كل عالمي وكل ما أرى.</p>
+        </div>
+    </div>
+
+    <!-- Level 4 -->
+    <div class="level-card" id="card4">
+        <div class="level-badge">المرحلة 4</div>
+        <div class="level-question">إلى أين يذهب قلبي عندما يغيب عنكِ؟ 🏠</div>
+        <input type="text" class="quiz-input" id="input4" placeholder="المكان الذي ينتمي إليه..." autocomplete="off" autocorrect="off" autocapitalize="none">
+        <button class="action-btn" onclick="checkAnswer(4, ['عندك', 'اليك', 'اليكي', 'معك', 'احضانك', 'حضنك'])">تحقق من الإجابة</button>
+        <div class="success-msg" id="msg4">
+            <p>✨ وطني الوحيد هو قربك دائماً.</p>
+        </div>
+    </div>
+
+    <!-- Level 5 -->
+    <div class="level-card" id="card5">
+        <div class="level-badge">المرحلة الأخيرة</div>
+        <div class="level-question">كم من الوقت أريد أن أكون بجانبك؟ ⏳</div>
+        <input type="text" class="quiz-input" id="input5" placeholder="مدة الحب..." autocomplete="off" autocorrect="off" autocapitalize="none">
+        <button class="action-btn" onclick="checkAnswer(5, ['الابد', 'ابدا', 'للأبد', 'دائما', 'دائماً', 'forever'])">تحقق من الإجابة</button>
+        <div class="success-msg" id="msg5">
+            <p>✨ حبنا لا ينتهي أبداً.</p>
+        </div>
+    </div>
+
+    <!-- Final Gift -->
+    <div class="final-gift" id="finalGift">
+        <div class="final-text">أحبك يا عمرى ❤️</div>
+        <img src="https://image.qwenlm.ai/public_source/518d8537-9114-437b-a9a7-6a5dfc609183/151469825-9cd5-410f-92af-e3fe7d2ada87.png" alt="Our Love">
+        <p class="final-message">
+            شكراً لأنكِ جعلتِ حياتي قصة خيالية.<br>
+            كل مرحلة معنا هي ذكرى لا تُنسى.
+        </p>
+        <button class="action-btn reset-btn" onclick="resetProgress()">إعادة الرحلة 🔄</button>
+    </div>
+
+    <footer>
+        صُنع بكل حب لمن ملكت قلبي ❤️<br>
+        الإصدار 2.0 - تطبيق موبايل
+    </footer>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+    let currentLevel = 1;
+    const totalLevels = 5;
+    const STORAGE_KEY = 'loveAppProgress_v2';
+
+    // Load saved progress on start
+    function loadProgress() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            const data = JSON.parse(saved);
+            return data.completedLevels || 0;
+        }
+        return 0;
+    }
+
+    // Save progress
+    function saveProgress(level) {
+        const data = {
+            completedLevels: level,
+            timestamp: Date.now()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    // Show Toast
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+
+    // Splash Screen
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const splash = document.getElementById('splashScreen');
+            splash.classList.add('hidden');
+            
+            // Load saved progress
+            const savedLevel = loadProgress();
+            if (savedLevel > 0 && savedLevel < totalLevels) {
+                // Restore progress
+                for (let i = 1; i <= savedLevel; i++) {
+                    const input = document.getElementById('input' + i);
+                    const msg = document.getElementById('msg' + i);
+                    const btn = input.nextElementSibling;
+                    
+                    input.disabled = true;
+                    input.style.borderColor = '#00e676';
+                    msg.style.display = 'block';
+                    btn.classList.add('hidden');
+                    document.getElementById('card' + i).classList.add('completed');
+                }
+                updateProgress(savedLevel);
+                
+                if (savedLevel < totalLevels) {
+                    unlockLevel(savedLevel + 1);
+                } else {
+                    showFinalGift();
+                }
+            }
+        }, 2500);
+    });
+
+    function checkAnswer(level, correctAnswers) {
+        const input = document.getElementById('input' + level);
+        const val = input.value.trim().toLowerCase();
+        const msg = document.getElementById('msg' + level);
+        const btn = input.nextElementSibling;
+        
+        if (val.length < 2) {
+            showToast('اكتبي شيئاً يا حبيبتي! 💕');
+            return;
+        }
+        
+        if (correctAnswers.some(ans => val.includes(ans))) {
+            msg.style.display = 'block';
+            input.style.borderColor = '#00e676';
+            input.disabled = true;
+            btn.classList.add('hidden');
+            
+            saveProgress(level);
+            updateProgress(level);
+            showToast('إجابة صحيحة! 🎉');
+            
+            if (level < totalLevels) {
+                setTimeout(() => {
+                    unlockLevel(level + 1);
+                }, 1200);
+            } else {
+                setTimeout(() => {
+                    showFinalGift();
+                }, 1500);
+            }
+        } else {
+            input.style.borderColor = '#ff1744';
+            input.classList.add('shake');
+            setTimeout(() => {
+                input.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                input.classList.remove('shake');
+            }, 500);
+            showToast('حاولي مرة أخرى يا حبيبتي! 💕');
+        }
+    }
+
+    function unlockLevel(level) {
+        const card = document.getElementById('card' + level);
+        card.classList.add('active');
+        currentLevel = level;
+        
+        setTimeout(() => {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 300);
+    }
+
+    function updateProgress(level) {
+        const percentage = (level / totalLevels) * 100;
+        document.getElementById('progressBar').style.width = percentage + '%';
+        document.getElementById('progressText').textContent = `المرحلة ${level} من ${totalLevels}`;
+        
+        const completedCard = document.getElementById('card' + level);
+        completedCard.classList.add('completed');
+    }
+
+    function showFinalGift() {
+        const gift = document.getElementById('finalGift');
+        gift.style.display = 'block';
+        
+        setTimeout(() => {
+            gift.scrollIntoView({ behavior: 'smooth' });
+        }, 500);
+        
+        // Increase sakura intensity
+        for(let i = 0; i < 30; i++) {
+            createSakura();
+        }
+        
+        showToast('ألف مبروك! أكملتي الرحلة! 🎊');
+        saveProgress(totalLevels);
+    }
+
+    function resetProgress() {
+        if (confirm('هل تريدِ بدء الرحلة من جديد؟')) {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+    }
+
+    // Sakura Effect
+    const container = document.getElementById('sakuraContainer');
+    const petals = ['🌸', '💮', '💖', '✨'];
+    
+    function createSakura() {
+        let p = document.createElement('div');
+        p.className = 'sakura';
+        p.innerHTML = petals[Math.floor(Math.random() * petals.length)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 3 + 5) + 's';
+        p.style.animationDelay = Math.random() * 5 + 's';
+        p.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        container.appendChild(p);
+    }
+
+    for (let i = 0; i < 15; i++) {
+        createSakura();
+    }
+
+    // Prevent zoom on double tap
+    document.addEventListener('dblclick', function(event) {
+        event.preventDefault();
+    }, { passive: false });
+
+    // Handle keyboard enter key
+    document.querySelectorAll('.quiz-input').forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const btn = this.nextElementSibling;
+                if (!btn.classList.contains('hidden')) {
+                    btn.click();
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
+
